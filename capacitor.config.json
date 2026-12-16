@@ -1,0 +1,8 @@
+{
+  "appId": "com.vyro.app",
+  "appName": "VYRO",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
