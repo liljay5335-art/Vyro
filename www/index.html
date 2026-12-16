@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<meta name="description" content="VYRO — messaging and social app prototype">
+<title>VYRO — Social, in motion</title>
+<style>
+:root{--bg:#080b18;--panel:rgba(22,28,52,.54);--glass:rgba(255,255,255,.075);--line:rgba(190,205,255,.16);--text:#f4f5ff;--muted:#aab2ce;--a:#a72bff;--b:#ff4b8b;--blur:22px;--alpha:.58}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 8%,#6e1b83 0,transparent 38%),radial-gradient(ellipse at 88% 78%,#7a183f 0,transparent 34%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-width:1160px;margin:auto;min-height:100vh;padding:22px 22px 112px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-size:30px;font-weight:900;letter-spacing:5px;background:linear-gradient(100deg,#d78aff,#ff6c9e);color:transparent;background-clip:text}.tag{color:var(--muted);font-size:12px;letter-spacing:1.5px}.glass{background:rgba(18,24,47,var(--alpha));backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));border:1px solid var(--line);box-shadow:0 12px 45px #0005,inset 0 1px #ffffff12;border-radius:24px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{padding:20px}.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.head h2{margin:0;font-size:21px}.muted{color:var(--muted)}.search{width:100%;border:1px solid var(--line);border-radius:16px;background:#ffffff0b;color:white;padding:14px 16px;outline:none;margin:8px 0 15px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.pill{padding:9px 14px;border-radius:30px;background:#ffffff0b;border:1px solid var(--line);color:var(--muted)}.pill.active{background:linear-gradient(110deg,#a52bea,#ed397d);color:white}.chat{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #ffffff12}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#a52bea,#ff568c);font-weight:800;flex:none}.chatmain{flex:1;min-width:0}.chatmain strong{display:block}.chatmain small{color:var(--muted)}.time{font-size:11px;color:var(--muted)}.count{background:#815cff;border-radius:30px;padding:3px 8px;font-size:11px}.section{display:none}.section.active{display:block}.hero{padding:22px;background:linear-gradient(130deg,#5635a944,#159dc733),rgba(20,25,49,.65);border-radius:22px;border:1px solid var(--line);margin-bottom:16px}.hero h2{font-size:25px;margin:5px 0}.storyrow{display:flex;gap:13px;overflow:auto;padding:10px 0 18px}.story{text-align:center;min-width:65px;font-size:12px;color:var(--muted)}.ring{width:58px;height:58px;padding:3px;border-radius:50%;background:linear-gradient(140deg,#c14bff,#ff568c);margin:0 auto 7px}.ring span{display:grid;place-items:center;height:100%;border-radius:50%;background:#161a35;font-size:20px}.post{padding:17px;margin:12px 0}.posttop{display:flex;gap:10px;align-items:center}.postvisual{height:155px;border-radius:17px;margin:13px 0;background:radial-gradient(circle at 70% 25%,#32c6ed99,transparent 28%),linear-gradient(135deg,#422b86,#111b38 65%,#08607a);display:grid;place-items:center;font-size:34px}.actions{display:flex;gap:9px}.softbtn{padding:10px 14px;border-radius:13px;background:#ffffff12;border:1px solid var(--line)}.primary{padding:12px 17px;border-radius:14px;background:linear-gradient(110deg,#a52bea,#ed397d);font-weight:700}.gridcards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{padding:17px;min-height:120px}.tile h3{margin:8px 0}.range{width:100%;accent-color:#9873ff}.setting{padding:15px 0;border-bottom:1px solid #ffffff13}.setting label{display:flex;justify-content:space-between;margin-bottom:9px}.switch{width:43px;height:25px;border-radius:20px;background:#454b67;position:relative;display:inline-block;vertical-align:middle}.switch:after{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}.switch.on{background:#7953ed}.switch.on:after{left:21px}.dockwrap{position:fixed;bottom:17px;left:0;right:0;display:flex;justify-content:center;padding:0 14px;z-index:5}.dock{display:flex;gap:4px;padding:8px;border-radius:25px;width:min(680px,100%);justify-content:space-around;background:rgba(17,22,45,.64);backdrop-filter:blur(var(--blur));border:1px solid #c7d2ff30;box-shadow:0 15px 45px #0009}.nav{background:transparent;border-radius:18px;padding:9px 10px;min-width:58px;color:#aeb8d4;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;transition:.25s}.nav b{font-size:19px;font-weight:500}.nav.active{color:white;background:linear-gradient(130deg,#a52beacc,#ed397daa);box-shadow:0 0 24px #e34dba77;border:1px solid #b6a2ff55;transform:translateY(-3px)}
+.camera-frame{position:relative;min-height:440px;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#55204f,#100d20 65%);border:1px solid #ff9acb55;display:flex;align-items:center;justify-content:center}
+.camera-frame video,.camera-frame img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;transition:filter .2s}
+.filter-warm{filter:sepia(.25) saturate(1.25) hue-rotate(-8deg)}.filter-cool{filter:saturate(.9) hue-rotate(18deg) brightness(1.05)}.filter-mono{filter:grayscale(1) contrast(1.12)}.filter-dream{filter:brightness(1.12) saturate(1.35) contrast(.92)}.filter-vivid{filter:saturate(1.65) contrast(1.12)}
+.camera-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:linear-gradient(#0006,transparent 24%,transparent 68%,#0008)}
+.camera-topbar,.camera-dock,.zoom-dock{display:flex;align-items:center;gap:9px;padding:9px;border-radius:25px;background:rgba(22,18,42,.42);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);box-shadow:0 10px 35px #0005,inset 0 1px 0 #ffffff30}
+.camera-topbar{justify-content:space-between;align-self:stretch}.camera-topbar .camera-chip{background:transparent;border:0;box-shadow:none}
+.camera-dock{align-self:center;justify-content:center;gap:18px;padding:12px 18px;border-radius:32px;background:rgba(20,17,40,.55)}
+.zoom-dock{align-self:center;justify-content:center;padding:6px;border-radius:22px;background:rgba(20,17,40,.42)}
+.camera-chip{padding:11px 15px;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 #ffffff25,0 4px 15px #0003;transition:background .2s,transform .2s}
+.camera-chip:active{transform:scale(.96);background:rgba(190,110,255,.32)}
+.zoom-dock .camera-chip{min-width:48px;border-radius:16px;background:rgba(255,255,255,.075);padding:9px 12px}
+.shutter{width:76px;height:76px;border-radius:50%;border:4px solid rgba(255,255,255,.95);background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(221,75,190,.24));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 0 0 7px rgba(255,255,255,.13),0 0 28px #d34bdf88,inset 0 1px 12px #ffffff70}
+.camera-controls{display:flex;justify-content:center;align-items:center;gap:19px}
+@media(max-width:480px){.camera-overlay{padding:12px}.camera-dock{gap:12px;padding:10px 14px}.camera-chip{padding:9px 12px}.shutter{width:70px;height:70px}}
+.camera-controls{display:flex;justify-content:center;align-items:center;gap:24px}
+.shutter{width:70px;height:70px;border-radius:50%;border:5px solid white;background:#ffffff33;box-shadow:0 0 0 5px #ffffff33}
+.camera-chip{padding:10px 14px;border-radius:20px;background:#160f28aa;border:1px solid #ffffff44;backdrop-filter:blur(15px)}
+.camera-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}.camera-tools select,.camera-tools input{max-width:100%}.camera-tools select{background:#1a1530;color:white;border:1px solid #ffffff35;border-radius:12px;padding:10px}.camera-tools input[type=range]{width:110px;accent-color:#e34dba}.camera-status{font-size:12px;color:#ffd2e8;margin-top:9px}
+.camera-actions{display:flex;gap:8px;flex-wrap:wrap}
+.notice{font-size:12px;color:var(--muted);line-height:1.5}.empty{text-align:center;padding:35px 15px;color:var(--muted)}.tagline{font-size:12px;color:#c4b7ff}
+@media(max-width:760px){.app{padding:16px 13px 110px}.layout{grid-template-columns:1fr}.sidepanel{display:none}.brand{font-size:27px}.panel{padding:16px}.nav{min-width:58px;padding:9px 10px}.nav b{font-size:18px}.dock{gap:0}.gridcards{grid-template-columns:1fr 1fr}}
+
+/* Animated liquid-glass camera mode selector */
+.mode-dock{
+  position:relative;display:flex;align-items:center;justify-content:space-between;
+  gap:2px;width:min(100%,420px);padding:5px;overflow-x:auto;scrollbar-width:none;
+  border-radius:999px;background:linear-gradient(120deg,rgba(255,255,255,.19),rgba(28,13,50,.38),rgba(255,255,255,.10));
+  border:1px solid rgba(255,255,255,.30);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.30),0 10px 32px rgba(0,0,0,.35),0 0 22px rgba(206,76,255,.22);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+}
+.mode-dock::-webkit-scrollbar{display:none}
+.mode-option{
+  position:relative;z-index:2;flex:1 0 auto;min-width:61px;padding:10px 9px;
+  border:0;border-radius:999px;background:transparent;color:rgba(245,239,255,.72);
+  font-size:11px;font-weight:650;letter-spacing:.1px;white-space:nowrap;
+  transition:color .22s ease,transform .22s ease;
+}
+.mode-option.active{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.45);transform:scale(1.03)}
+.mode-indicator{
+  position:absolute;z-index:1;left:5px;top:5px;height:calc(100% - 10px);width:66px;
+  border-radius:999px;pointer-events:none;
+  background:linear-gradient(120deg,rgba(183,112,255,.65),rgba(239,72,180,.48),rgba(58,194,255,.36));
+  border:1px solid rgba(255,255,255,.48);
+  box-shadow:0 0 18px rgba(190,83,255,.42),inset 0 1px 0 rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),width .28s ease;
+}
+
+</style>
+<style>
+.authbar{display:flex;gap:8px;align-items:center}.profile-cover{height:145px;border-radius:20px;background:linear-gradient(120deg,#7a35bb,#e84e91,#147d9c);margin-bottom:-42px}.profile-avatar{width:86px;height:86px;border-radius:50%;border:4px solid #17152e;background:linear-gradient(140deg,#a52bea,#ff568c);display:grid;place-items:center;font-size:30px;font-weight:900;position:relative;margin-left:18px}.profile-stats{display:flex;gap:24px;flex-wrap:wrap;margin:15px 0}.profile-stats strong{display:block}.field{width:100%;padding:12px 14px;margin:6px 0 12px;border-radius:13px;background:#ffffff0d;border:1px solid var(--line);color:white}.result{padding:12px 0;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:10px}.result .muted{font-size:12px}.authshade{position:fixed;inset:0;z-index:20;background:#050611dd;backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:18px}.authbox{width:min(440px,100%);padding:22px}.statusline{font-size:12px;color:#cbbcff;min-height:18px}.chatroom{max-height:260px;overflow:auto;padding:10px;background:#080b18aa;border-radius:16px;margin:10px 0}.bubble{padding:9px 12px;border-radius:14px;background:#ffffff12;margin:7px 0;max-width:85%;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#793fba88}.dock{max-width:100%}.nav{min-width:48px;padding:8px 7px}@media(max-width:480px){.nav{font-size:10px;min-width:0;flex:1;padding:8px 3px}.nav b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">VYRO</div><div class="tag">YOUR WORLD. IN MOTION.</div></div><div class="authbar"><span id="accountLabel" class="tag">Not signed in</span><button class="softbtn" id="authButton" onclick="openAuth()">Sign in</button></div></header>
+
+<section id="chats" class="section active">
+<div class="layout">
+<div class="glass panel">
+<div class="head"><h2>Messages</h2><button class="softbtn" onclick="alert('New chat is a prototype action.')">＋</button></div>
+<input class="search" id="userSearch" placeholder="Search chats or @username…" oninput="filterChats()">
+<div class="pills"><button class="pill active">All</button><button class="pill">Unread</button><button class="pill">Groups</button></div>
+<div id="chatlist">
+<div class="chat" data-name="maya"><div class="avatar">M</div><div class="chatmain"><strong>Maya</strong><small>That new VYRO theme is clean ✨</small></div><span class="time">2m</span></div>
+<div class="chat" data-name="kojo"><div class="avatar">K</div><div class="chatmain"><strong>Kojo · @kojo_a</strong><small>Voice message · 0:14</small></div><span class="count">2</span></div>
+<div class="chat" data-name="vyro squad"><div class="avatar">V</div><div class="chatmain"><strong>VYRO Squad</strong><small>You: let's test the new update</small></div><span class="time">1h</span></div>
+<div class="chat" data-name="football talk"><div class="avatar">⚽</div><div class="chatmain"><strong>Football Talk</strong><small>Match this weekend?</small></div><span class="time">3h</span></div>
+</div>
+<p class="notice">Sign in to load your real VYRO conversations. Messaging is stored in your connected Supabase project.</p><div id="chatStatus" class="statusline"></div><div id="liveChatList"></div>
+<div class="glass panel" style="margin-top:14px"><h3 id="activeChatTitle">Open a conversation</h3><div id="messageThread" class="chatroom">Your real messages will appear here.</div><div style="display:flex;gap:8px"><input id="messageInput" class="field" style="margin:0" placeholder="Write a message…"><button class="primary" onclick="sendMessage()">Send</button></div></div>
+</div>
+<div class="glass panel sidepanel"><div class="head"><h2>VYRO ID</h2><span class="tagline">FIND YOUR PEOPLE</span></div><div class="hero"><div class="tagline">YOUR UNIQUE USERNAME</div><h2>@yourname</h2><p class="muted">Share your ID or let friends find you without sharing your phone number.</p><button class="primary" onclick="show('profile')">Open profile</button></div><h3>Built around privacy</h3><p class="muted">Choose who can find you, message you and see your activity.</p><button class="softbtn" onclick="show('settings')">Privacy controls →</button></div>
+</div>
+</section>
+
+<section id="moments" class="section">
+<div class="glass panel"><div class="head"><h2>Moments</h2><button class="primary" onclick="alert('Photo and video upload will be added with backend storage.')">＋ Add Moment</button></div>
+<p class="muted">Quick updates from people you follow. Moments expire after 24 hours.</p>
+<div class="storyrow"><div class="story"><div class="ring"><span>＋</span></div>Your story</div><div class="story"><div class="ring"><span>M</span></div>Maya</div><div class="story"><div class="ring"><span>K</span></div>Kojo</div><div class="story"><div class="ring"><span>⚽</span></div>Football</div><div class="story"><div class="ring"><span>J</span></div>Jay</div></div>
+<div class="hero"><span class="tagline">YOUR CIRCLE, YOUR MOMENT</span><h2>Share what’s happening.</h2><p class="muted">Choose Close Friends, Followers or a private Circle before posting.</p></div>
+</div>
+</section>
+
+<section id="discover" class="section">
+<div class="glass panel"><div class="head"><h2>Discover</h2><span class="tagline">FIND SOMETHING NEW</span></div><input class="search" placeholder="Search creators, topics and communities…">
+<div class="hero"><h3>Find people by username</h3><input id="peopleSearch" class="field" placeholder="Search exact username"><button class="primary" onclick="findPeople()">Search VYRO</button><div id="peopleStatus" class="statusline"></div><div id="peopleResults"></div></div>
+<div class="gridcards"><div class="glass tile"><div class="postvisual">🎧</div><h3>Music & culture</h3><span class="muted">Creators and conversations</span></div><div class="glass tile"><div class="postvisual">⚽</div><h3>Sports</h3><span class="muted">Fans, teams and updates</span></div><div class="glass tile"><div class="postvisual">🎮</div><h3>Gaming</h3><span class="muted">Find your squad</span></div><div class="glass tile"><div class="postvisual">📚</div><h3>Study spaces</h3><span class="muted">Learn together</span></div></div>
+<p class="notice">Discover is designed for user-selected interests, with reporting and content controls. Public recommendations are not connected in this demo.</p>
+</div>
+</section>
+
+
+<section id="camera" class="section">
+<div class="glass panel">
+<div class="head"><h2>VYRO Camera</h2><span class="tagline">CAPTURE THE MOMENT</span></div>
+<div class="camera-frame" id="cameraFrame">
+<div id="cameraPlaceholder" style="text-align:center;padding:28px;z-index:1"><div style="font-size:58px">📸</div><h2>Your camera, inside VYRO</h2><p class="muted">Take a photo for a Moment or share it with a Circle.</p><button class="primary" onclick="startCamera()">Open camera</button></div>
+<video id="cameraVideo" autoplay playsinline muted style="display:none"></video>
+<img id="capturedPhoto" alt="Captured photo" style="display:none">
+<div class="camera-overlay" id="cameraOverlay" style="display:none">
+<div class="camera-topbar"><span class="camera-chip">VYRO CAMERA</span><div style="display:flex;gap:7px"><button class="camera-chip" onclick="toggleTorch()">⚡ Flash</button><button class="camera-chip" onclick="flipCamera()">↻ Flip</button></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+<div class="mode-dock" id="cameraModeDock" aria-label="Camera modes">
+  <span class="mode-indicator" id="modeIndicator"></span>
+  <button class="mode-option" data-mode="cinematic" onclick="selectCameraMode('cinematic',this)">Cinematic</button>
+  <button class="mode-option" data-mode="video" onclick="selectCameraMode('video',this)">Video</button>
+  <button class="mode-option active" data-mode="photo" onclick="selectCameraMode('photo',this)">Photo</button>
+  <button class="mode-option" data-mode="portrait" onclick="selectCameraMode('portrait',this)">Portrait</button>
+  <button class="mode-option" data-mode="night" onclick="selectCameraMode('night',this)">Night</button>
+</div>
+<div class="camera-dock"><button class="camera-chip" onclick="stopCamera()">✕</button><button class="shutter" aria-label="Take photo" onclick="cameraPrimaryAction()"></button><button class="camera-chip" id="recordBtn" onclick="toggleRecording()">●</button></div>
+<div class="zoom-dock"><button class="camera-chip" onclick="setZoom(1)">1×</button><button class="camera-chip" onclick="setZoom(1.5)">1.5×</button><button class="camera-chip" onclick="setZoom(2)">2×</button></div>
+</div>
+</div>
+</div>
+<div class="camera-actions" style="margin-top:14px"><button class="softbtn" onclick="startCamera()">Open camera</button><button class="softbtn" onclick="shareCaptured()">Use photo</button><button class="softbtn" onclick="clearCapture()">Retake</button></div>
+<div class="camera-tools"><label class="muted">Filter</label><select id="filterSelect" onchange="applyFilter(this.value)"><option value="none">Original</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="mono">Mono</option><option value="dream">Dream</option><option value="vivid">Vivid</option></select><label class="muted">Zoom</label><input type="range" min="1" max="2" step=".1" value="1" oninput="setZoom(Number(this.value))"></div>
+<div id="cameraStatus" class="camera-status" aria-live="polite">Camera is off. Your camera starts only when you tap Open camera.</div>
+<video id="recordedVideo" controls playsinline style="display:none;width:100%;margin-top:12px;border-radius:18px"></video>
+<a id="videoDownload" class="softbtn" style="display:none;margin-top:10px;text-decoration:none" download="vyro-video.webm">Download recorded video</a>
+<p class="notice">Camera starts only after you tap Open camera and grant permission. Photos and videos are processed locally in this prototype. Recording stops when you close the camera or leave this tab. Flash and zoom depend on device/browser camera support. Camera access generally requires HTTPS or localhost.</p>
+</div>
+</section>
+
+<section id="profile" class="section">
+<div class="glass panel"><div class="head"><h2>Your profile</h2><span class="tagline">VYRO CREATOR SPACE</span></div>
+<div class="profile-cover" id="profileCover"></div><div class="profile-avatar" id="profileAvatar">V</div>
+<div style="padding:12px 6px"><h2 id="profileName">Your name</h2><div class="muted" id="profileHandle">@username</div><p id="profileBio" class="muted">Add a short bio to introduce yourself.</p><div class="profile-stats"><div><strong id="postCount">0</strong><span class="muted">Posts</span></div><div><strong id="friendCount">0</strong><span class="muted">Friends</span></div></div>
+<div class="actions"><button class="primary" onclick="editProfile()">Edit profile</button><button class="softbtn" onclick="copyProfile()">Share profile</button></div></div>
+<div class="divider"></div><h3>Create a post</h3><textarea id="postCaption" class="field" rows="3" placeholder="What's happening?"></textarea><button class="primary" onclick="publishPost()">Publish post</button><div id="profileStatus" class="statusline"></div><h3>Your posts</h3><div id="myPosts" class="muted">Sign in to see your posts.</div>
+</div></section>
+
+<section id="calls" class="section">
+<div class="glass panel"><div class="head"><h2>Calls</h2><span class="tagline">PRIVATE BY DEFAULT</span></div><div class="empty"><div style="font-size:52px">☎</div><h2>No recent calls</h2><p>Start a voice or video call with someone you know.</p><button class="primary" onclick="alert('Voice/video calling is not implemented yet. This screen is a placeholder.')">＋ New call</button></div></div>
+</section>
+
+<section id="settings" class="section">
+<div class="glass panel"><div class="head"><h2>Liquid Studio</h2><span class="tagline">MAKE IT YOURS</span></div>
+<div class="hero"><div class="tagline">LIVE PREVIEW</div><h2>Liquid glass, your way.</h2><p class="muted">Changes apply to the glass panels and navigation bar.</p></div>
+<div class="setting"><label><strong>Glass blur</strong><span id="blurVal">22px</span></label><input class="range" type="range" min="0" max="40" value="22" oninput="setBlur(this.value)"></div>
+<div class="setting"><label><strong>Transparency</strong><span id="alphaVal">58%</span></label><input class="range" type="range" min="15" max="90" value="58" oninput="setAlpha(this.value)"></div>
+<div class="setting"><label><strong>Show online status</strong><button class="switch" aria-label="Toggle online status" onclick="this.classList.toggle('on')"></button></label><p class="notice">Off is recommended if you prefer more privacy.</p></div>
+<div class="setting"><label><strong>Who can message you</strong></label><select class="search"><option>People I approve</option><option>People I follow</option><option>Everyone</option></select></div>
+<div class="setting"><label><strong>Who can find you by username</strong></label><select class="search"><option>Everyone</option><option>People with my link</option><option>Nobody</option></select></div>
+<div class="setting"><label><strong>Read receipts</strong><button class="switch on" aria-label="Toggle read receipts" onclick="this.classList.toggle('on')"></button></label></div>
+<div class="setting"><label><strong>Blocked accounts</strong><button class="softbtn" onclick="alert('Your blocked accounts list will appear here.')">Manage</button></label></div>
+<div class="setting"><label><strong>Safety centre</strong><button class="softbtn" onclick="alert('Report, block and help tools will be connected to the account system.')">Open</button></label></div>
+<p class="notice">Prototype only: these controls demonstrate the intended experience. Privacy settings must be enforced by the server before launch. End-to-end encryption needs independent security review.</p>
+</div>
+</section>
+</div>
+<nav class="dockwrap"><div class="dock glass">
+<button class="nav active" data-tab="chats" onclick="show('chats')"><b>◉</b>Chats</button>
+<button class="nav" data-tab="moments" onclick="show('moments')"><b>◌</b>Moments</button>
+<button class="nav" data-tab="discover" onclick="show('discover')"><b>⌕</b>Discover</button>
+<button class="nav" data-tab="camera" onclick="show('camera')"><b>＋</b>Camera</button>
+<button class="nav" data-tab="profile" onclick="show('profile')"><b>◎</b>Profile</button><button class="nav" data-tab="calls" onclick="show('calls')"><b>☎</b>Calls</button>
+<button class="nav" data-tab="settings" onclick="show('settings')"><b>⚙</b>Studio</button>
+</div></nav>
+<div class="authshade" id="authShade"><div class="glass authbox"><div class="head"><h2>VYRO account</h2><button class="softbtn" onclick="closeAuth()">✕</button></div><div class="pills"><button class="pill active" id="loginTab" onclick="setAuthMode('login')">Sign in</button><button class="pill" id="signupTab" onclick="setAuthMode('signup')">Create account</button></div><input id="authEmail" class="field" type="email" autocomplete="email" placeholder="Email address"><input id="authPassword" class="field" type="password" autocomplete="current-password" placeholder="Password"><div id="signupFields" style="display:none"><input id="authUsername" class="field" placeholder="Unique username (e.g. liljay)"><input id="authDisplay" class="field" placeholder="Display name"></div><button class="primary" style="width:100%" onclick="submitAuth()" id="authSubmit">Sign in</button><p class="notice">Use your own email. Never share your password with anyone. New accounts may need email verification.</p><div id="authStatus" class="statusline"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+function show(id){if(id!=='camera')stopCamera();document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.tab===id));if(id==='profile')loadProfile();if(id==='chats')loadChats();}
+function setBlur(v){document.documentElement.style.setProperty('--blur',v+'px');document.getElementById('blurVal').textContent=v+'px'}
+function setAlpha(v){document.documentElement.style.setProperty('--alpha',(v/100).toFixed(2));document.getElementById('alphaVal').textContent=v+'%'}
+
+let cameraStream=null, cameraFacing='environment', mediaRecorder=null, recordedChunks=[], torchOn=false, activeTrack=null;
+async function startCamera(){
+ try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setCameraStatus('Camera access is unavailable. Open this prototype on an HTTPS website in Chrome.');return;}
+  stopCamera();
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:cameraFacing},audio:true});
+  const video=document.getElementById('cameraVideo');video.srcObject=cameraStream;video.style.display='block';
+  document.getElementById('capturedPhoto').style.display='none';
+  document.getElementById('cameraPlaceholder').style.display='none';
+  document.getElementById('cameraOverlay').style.display='flex';
+  activeTrack=cameraStream.getVideoTracks()[0];
+  setCameraStatus('Camera is on. Choose a filter, adjust zoom or record a short clip.');
+ }catch(e){setCameraStatus('Camera or microphone permission was not granted. Check Chrome site permissions.');}
+}
+function stopCamera(){
+ if(mediaRecorder&&mediaRecorder.state!=='inactive'){try{mediaRecorder.stop()}catch(e){}}
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+ activeTrack=null;torchOn=false;
+ const v=document.getElementById('cameraVideo');if(v){v.pause();v.srcObject=null;v.style.display='none';}
+ const o=document.getElementById('cameraOverlay');if(o)o.style.display='none';
+ const rb=document.getElementById('recordBtn');if(rb)rb.textContent='● Record';
+ setCameraStatus('Camera is off. Your camera starts only when you tap Open camera.');
+}
+async function flipCamera(){cameraFacing=cameraFacing==='environment'?'user':'environment';await startCamera();}
+function takePhoto(){
+ const v=document.getElementById('cameraVideo');if(!v.videoWidth){setCameraStatus('Wait for the camera preview to load.');return;}
+ const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+ const ctx=c.getContext('2d');ctx.filter=getComputedStyle(v).filter||'none';ctx.drawImage(v,0,0);
+ const im=document.getElementById('capturedPhoto');im.src=c.toDataURL('image/jpeg',.92);im.style.display='block';stopCamera();document.getElementById('cameraPlaceholder').style.display='none';
+ setCameraStatus('Photo captured on this device. Use photo is a demo action.');
+}
+function clearCapture(){document.getElementById('capturedPhoto').style.display='none';document.getElementById('capturedPhoto').src='';document.getElementById('cameraPlaceholder').style.display='block';}
+function shareCaptured(){const im=document.getElementById('capturedPhoto');if(!im.src){setCameraStatus('Take a photo first.');return;}setCameraStatus('Photo is ready locally. Posting to Moments will be connected after account and storage development.');}
+function applyFilter(name){
+ const v=document.getElementById('cameraVideo'),im=document.getElementById('capturedPhoto');
+ ['warm','cool','mono','dream','vivid'].forEach(x=>{v.classList.remove('filter-'+x);im.classList.remove('filter-'+x)});
+ if(name!=='none'){v.classList.add('filter-'+name);im.classList.add('filter-'+name);}
+}
+async function setZoom(value){
+ if(!activeTrack)return;
+ const caps=activeTrack.getCapabilities?activeTrack.getCapabilities():{};
+ if(caps.zoom){try{await activeTrack.applyConstraints({advanced:[{zoom:Math.min(caps.zoom.max,Math.max(caps.zoom.min,value))}]});setCameraStatus('Camera zoom: '+value.toFixed(1)+'×');}catch(e){setCameraStatus('Zoom could not be applied by this camera.');}}
+ else{document.getElementById('cameraVideo').style.transform='scale('+value+')';setCameraStatus('Digital preview zoom: '+value.toFixed(1)+'×');}
+}
+async function toggleTorch(){
+ if(!activeTrack){setCameraStatus('Open the camera first.');return;}
+ const caps=activeTrack.getCapabilities?activeTrack.getCapabilities():{};
+ if(!caps.torch){setCameraStatus('Flash/torch is not supported by this camera or browser.');return;}
+ try{torchOn=!torchOn;await activeTrack.applyConstraints({advanced:[{torch:torchOn}]});setCameraStatus(torchOn?'Flash is on.':'Flash is off.');}
+ catch(e){torchOn=false;setCameraStatus('Could not switch on the camera flash.');}
+}
+function toggleRecording(){
+ const btn=document.getElementById('recordBtn');
+ if(!cameraStream){setCameraStatus('Open the camera before recording.');return;}
+ if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();btn.textContent='● Record';return;}
+ if(!window.MediaRecorder){setCameraStatus('Video recording is not supported in this browser.');return;}
+ recordedChunks=[];
+ const options=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?{mimeType:'video/webm;codecs=vp9'}:{mimeType:'video/webm'};
+ try{
+  mediaRecorder=new MediaRecorder(cameraStream,options);
+  mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)recordedChunks.push(e.data)};
+  mediaRecorder.onstop=()=>{
+   if(!recordedChunks.length)return;
+   const blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||'video/webm'});
+   const url=URL.createObjectURL(blob),out=document.getElementById('recordedVideo'),link=document.getElementById('videoDownload');
+   out.src=url;out.style.display='block';link.href=url;link.style.display='inline-block';
+   setCameraStatus('Video recorded locally. You can preview it or download it to your device.');
+  };
+  mediaRecorder.start();btn.textContent='■ Stop';setCameraStatus('Recording… tap Stop when finished.');
+ }catch(e){setCameraStatus('Could not start recording on this device.');}
+}
+function setCameraStatus(msg){const el=document.getElementById('cameraStatus');if(el)el.textContent=msg;}
+
+let selectedCameraMode='photo';
+function selectCameraMode(mode,button){
+ selectedCameraMode=mode;
+ document.querySelectorAll('.mode-option').forEach(el=>el.classList.toggle('active',el===button));
+ const indicator=document.getElementById('modeIndicator');
+ if(indicator&&button){
+  const dock=document.getElementById('cameraModeDock');
+  indicator.style.width=button.offsetWidth+'px';
+  indicator.style.transform='translateX('+(button.offsetLeft-dock.offsetLeft-5)+'px)';
+ }
+ setCameraStatus('Camera mode: '+mode.charAt(0).toUpperCase()+mode.slice(1)+'.');
+}
+function cameraPrimaryAction(){
+ if(selectedCameraMode==='video'){toggleRecording();return;}
+ takePhoto();
+}
+window.addEventListener('resize',()=>{
+ const active=document.querySelector('.mode-option.active');
+ if(active)selectCameraMode(selectedCameraMode,active);
+});
+function filterChats(){let q=document.getElementById('userSearch').value.toLowerCase();document.querySelectorAll('#chatlist .chat').forEach(c=>c.style.display=c.dataset.name.includes(q)||c.innerText.toLowerCase().includes(q)?'flex':'none')}
+</script>
+
+<script>
+// VYRO backend: the publishable/anon key is designed for browser use; RLS protects database rows.
+const VYRO_URL='https://felyzohboazqtdumnjaz.supabase.co';
+const VYRO_PUBLIC_KEY='sb_publishable_X8KH8HYiywtnzPiNFeGFw_3kQ2Fwc';
+const vyroClient=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(VYRO_URL,VYRO_PUBLIC_KEY):null;
+let vyroUser=null,vyroProfile=null,authMode='login',activeConversation=null;
+const $=id=>document.getElementById(id);
+function msg(id,text){const e=$(id);if(e)e.textContent=text||'';}
+function openAuth(){$('authShade').style.display='flex';}
+function closeAuth(){$('authShade').style.display='none';}
+function setAuthMode(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('signupFields').style.display=mode==='signup'?'block':'none';$('authSubmit').textContent=mode==='signup'?'Create account':'Sign in';$('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';msg('authStatus','');}
+async function submitAuth(){
+ if(!vyroClient){msg('authStatus','Supabase library did not load. Check your internet connection.');return;}
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||!password){msg('authStatus','Enter your email and password.');return;}
+ msg('authStatus','Working…');
+ try{
+  if(authMode==='signup'){
+   const username=$('authUsername').value.trim().toLowerCase().replace(/^@/,'');
+   const display=$('authDisplay').value.trim()||username;
+   if(!/^[a-z0-9_.]{3,24}$/.test(username)){msg('authStatus','Username must be 3–24 characters: letters, numbers, _ or .');return;}
+   const {data,error}=await vyroClient.auth.signUp({email,password,options:{data:{username,display_name:display}}});if(error)throw error;
+   if(data.user && data.session){const {error:pe}=await vyroClient.from('profiles').upsert({id:data.user.id,username,display_name:display,is_private:true},{onConflict:'id'});if(pe)throw pe;}
+   msg('authStatus',data.session?'Account created.':'Check your email to verify your account, then sign in.');
+   if(!data.session)return;
+  }else{const {error}=await vyroClient.auth.signInWithPassword({email,password});if(error)throw error;}
+  await refreshSession();closeAuth();
+ }catch(e){msg('authStatus',e.message||'Could not complete sign-in.');}
+}
+async function refreshSession(){if(!vyroClient)return;const {data}=await vyroClient.auth.getSession();vyroUser=data.session?.user||null;
+ if(vyroUser){$('accountLabel').textContent='Signed in';$('authButton').textContent='Sign out';await loadProfile();await loadChats();}else{$('accountLabel').textContent='Not signed in';$('authButton').textContent='Sign in';vyroProfile=null;}}
+$('authButton').addEventListener('click',async()=>{if(vyroUser){if(confirm('Sign out of VYRO on this device?')){await vyroClient.auth.signOut();await refreshSession();}}else openAuth();});
+async function loadProfile(){if(!vyroUser){msg('profileStatus','Sign in to use your profile.');return;}const {data,error}=await vyroClient.from('profiles').select('id,username,display_name,bio,avatar_url,banner_url,is_private').eq('id',vyroUser.id).maybeSingle();if(error){msg('profileStatus',error.message);return;}vyroProfile=data;
+ if(!data){const meta=vyroUser.user_metadata||{};const username=(meta.username||('user_'+vyroUser.id.slice(0,8))).toLowerCase();const {data:created,error:ce}=await vyroClient.from('profiles').insert({id:vyroUser.id,username,display_name:meta.display_name||username,is_private:true}).select().single();if(ce){msg('profileStatus','Profile setup needs attention: '+ce.message);return;}vyroProfile=created;}
+ $('profileName').textContent=data.display_name||data.username;$('profileHandle').textContent='@'+data.username;$('profileBio').textContent=data.bio||'Add a short bio to introduce yourself.';$('profileAvatar').textContent=(data.display_name||data.username||'V').slice(0,1).toUpperCase();if(data.avatar_url)$('profileAvatar').style.backgroundImage=`url("${data.avatar_url}")`;if(data.banner_url)$('profileCover').style.backgroundImage=`url("${data.banner_url}")`;
+ const {count}=await vyroClient.from('posts').select('*',{count:'exact',head:true}).eq('author_id',vyroUser.id);$('postCount').textContent=count??0;
+ const {data:friends}=await vyroClient.from('friendships').select('id').eq('status','accepted').or(`sender_id.eq.${vyroUser.id},receiver_id.eq.${vyroUser.id}`);$('friendCount').textContent=friends?.length??0;
+ const {data:posts}=await vyroClient.from('posts').select('id,caption,created_at').eq('author_id',vyroUser.id).order('created_at',{ascending:false}).limit(20);$('myPosts').replaceChildren();(posts||[]).forEach(p=>{const d=document.createElement('div');d.className='result';const t=document.createElement('span');t.textContent=p.caption||'Post';const date=document.createElement('small');date.className='muted';date.textContent=new Date(p.created_at).toLocaleString();d.append(t,date);$('myPosts').append(d);});msg('profileStatus','Profile loaded from Supabase.');
+}
+async function editProfile(){if(!vyroUser){openAuth();return;}const name=prompt('Display name',vyroProfile?.display_name||'');if(name===null)return;const bio=prompt('Bio',vyroProfile?.bio||'');if(bio===null)return;const {error}=await vyroClient.from('profiles').update({display_name:name.trim(),bio:bio.trim()}).eq('id',vyroUser.id);if(error){msg('profileStatus',error.message);return;}await loadProfile();}
+async function copyProfile(){if(!vyroProfile)return;const text='VYRO @'+vyroProfile.username;if(navigator.share){try{await navigator.share({text});}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);msg('profileStatus','Profile ID copied.');}else msg('profileStatus',text);}
+async function publishPost(){if(!vyroUser){openAuth();return;}const caption=$('postCaption').value.trim();if(!caption){msg('profileStatus','Write something before publishing.');return;}const {error}=await vyroClient.from('posts').insert({author_id:vyroUser.id,caption});if(error){msg('profileStatus',error.message);return;}$('postCaption').value='';await loadProfile();msg('profileStatus','Post published.');}
+async function loadChats(){if(!vyroUser||!vyroClient)return;msg('chatStatus','Loading your conversations…');const {data:members,error}=await vyroClient.from('conversation_members').select('conversation_id').eq('user_id',vyroUser.id);if(error){msg('chatStatus',error.message);return;}const ids=(members||[]).map(x=>x.conversation_id);if(!ids.length){msg('chatStatus','No conversations yet. Find someone in Discover to start connecting.');return;}const {data:rows,error:me}=await vyroClient.from('messages').select('id,conversation_id,sender_id,body,created_at').in('conversation_id',ids).order('created_at',{ascending:false}).limit(30);if(me){msg('chatStatus',me.message);return;}msg('chatStatus',(rows||[]).length+' recent messages loaded from Supabase.');}
+async function findPeople(){if(!vyroUser){openAuth();return;}const q=$('peopleSearch').value.trim().replace(/^@/,'').toLowerCase();if(!q){msg('peopleStatus','Enter a username to search.');return;}const {data,error}=await vyroClient.from('profiles').select('id,username,display_name,bio').ilike('username',q).neq('id',vyroUser.id).limit(10);if(error){msg('peopleStatus',error.message);return;}const root=$('peopleResults');root.replaceChildren();(data||[]).forEach(person=>{const row=document.createElement('div');row.className='result';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=(person.display_name||person.username)+'  @'+person.username;const sub=document.createElement('div');sub.className='muted';sub.textContent=person.bio||'VYRO member';info.append(title,sub);const btn=document.createElement('button');btn.className='softbtn';btn.textContent='Add';btn.onclick=()=>sendFriendRequest(person.id,btn);const dm=document.createElement('button');dm.className='softbtn';dm.textContent='Message';dm.onclick=()=>openConversationWith(person.id,person.display_name||person.username);const controls=document.createElement('div');controls.style.display='flex';controls.style.gap='6px';controls.append(btn,dm);row.append(info,controls);root.append(row);});msg('peopleStatus',data?.length?`${data.length} result(s).`:'No visible matching profiles.');}
+async function sendFriendRequest(id,btn){const {error}=await vyroClient.from('friendships').insert({sender_id:vyroUser.id,receiver_id:id,status:'pending'});if(error){msg('peopleStatus',error.message);return;}btn.textContent='Requested';btn.disabled=true;}
+async function openConversationWith(otherId,label){
+ if(!vyroUser){openAuth();return;}msg('chatStatus','Opening conversation…');
+ const {data:mine,error:me}=await vyroClient.from('conversation_members').select('conversation_id').eq('user_id',vyroUser.id);if(me){msg('chatStatus',me.message);return;}
+ const ids=(mine||[]).map(x=>x.conversation_id);let found=null;
+ if(ids.length){const {data:theirs}=await vyroClient.from('conversation_members').select('conversation_id').eq('user_id',otherId).in('conversation_id',ids);if(theirs?.length)found=theirs[0].conversation_id;}
+ if(!found){const {data:conv,error}=await vyroClient.from('conversations').insert({is_group:false,created_by:vyroUser.id}).select('id').single();if(error){msg('chatStatus',error.message);return;}found=conv.id;const {error:memberError}=await vyroClient.from('conversation_members').insert([{conversation_id:found,user_id:vyroUser.id},{conversation_id:found,user_id:otherId}]);if(memberError){msg('chatStatus',memberError.message);return;}}
+ activeConversation=found;$('activeChatTitle').textContent=label;await loadThread();show('chats');
+}
+async function loadThread(){if(!activeConversation)return;const {data,error}=await vyroClient.from('messages').select('id,sender_id,body,created_at').eq('conversation_id',activeConversation).order('created_at',{ascending:true}).limit(100);if(error){msg('chatStatus',error.message);return;}const root=$('messageThread');root.replaceChildren();(data||[]).forEach(m=>{const b=document.createElement('div');b.className='bubble'+(m.sender_id===vyroUser.id?' mine':'');b.textContent=m.body;root.append(b);});root.scrollTop=root.scrollHeight;}
+async function sendMessage(){if(!vyroUser){openAuth();return;}if(!activeConversation){msg('chatStatus','Find someone in Discover and tap Message first.');return;}const body=$('messageInput').value.trim();if(!body)return;const {error}=await vyroClient.from('messages').insert({conversation_id:activeConversation,sender_id:vyroUser.id,body});if(error){msg('chatStatus',error.message);return;}$('messageInput').value='';await loadThread();}
+$('messageInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+
+window.addEventListener("load",()=>{if(vyroClient)refreshSession();});
+</body></html>
